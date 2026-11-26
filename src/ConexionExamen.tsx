@@ -6,13 +6,13 @@ import RutasExamen from './RutasExamen'
 import FormularioNumero from './FormularioNumero'
 import MisOperaciones from './MisOperaciones'
 
-const WEB_LISTA = '[PLUG IN: WEB LISTA]'
-const WEB_DETALLE = '[PLUG IN: WEB DETALLE]'
-const WEB_PROPIOS = '[PLUG IN: WEB PROPIOS]'
-const API_LISTA = '[PLUG IN: API LISTA]'
-const API_DETALLE = '[PLUG IN: API DETALLE]'
+const WEB_LISTA = '/api/materials?page=1&size=5'
+const WEB_DETALLE = '/api/materials/:id'
+const WEB_PROPIOS = '/api/me/loans'
+const API_LISTA = '/api/materials?page=1&size=5'
+const API_DETALLE = '/api/materials/:id'
 
-type Item = { [PLUG IN: CAMPO ID RECURSO]: [PLUG IN: TIPO ID RECURSO] } & Record<string, unknown>
+type Item = { :   } & Record<string, unknown>
 const columnas = [{ titulo: 'Datos', valor: (x: Item) => JSON.stringify(x) }]
 
 function Listado() {
