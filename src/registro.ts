@@ -11,6 +11,9 @@ export function validarRegistro(valores: Valores): Errores {
   if (!/^[ -~]{8,72}$/.test(password)) {
     errores.password = 'Contraseña de 8 a 72 caracteres ASCII'
   }
+  if (!/^[ -~]{1,100}$/.test(valores.name)) {
+    errores.name = 'Nombre de 1 a 100 caracteres'
+  }
   return errores
 }
 export async function registrar(valores: Valores) {
