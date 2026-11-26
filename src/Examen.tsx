@@ -21,9 +21,9 @@ function Detalle() {
 
 export default function Examen() {
   return <RutasExamen inicio="/" publicas={[
-    { path: '/login', element: <App /> }, { path: '/register', element: <App /> }
+    { path: 'api/auth/login', element: <App /> }, { path: '/register', element: <App /> }
   ]} privadas={[
-    { path: '/:recurso', element: <Listado /> },
-    { path: '/:recurso/:id', element: <Detalle /> }
+    { path: '/api/materials?page=1&size=5', element: <Listado /> },
+    { path: '/api/materials/:id', element: <Detalle /> }
   ]} />
 }

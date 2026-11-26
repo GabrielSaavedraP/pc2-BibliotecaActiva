@@ -35,7 +35,7 @@ export default function FormularioNumero({ alActualizar }: Props) {
   return <form noValidate onSubmit={enviar} className="grid gap-2">
     <label> NO_COPIES
       <input className="block rounded border p-2" type="number"
-        step="[PLUG IN: PASO]" value={valor} onChange={e => setValor(e.target.value)} />
+        step="1" value={valor} onChange={e => setValor(e.target.value)} />
     </label>
     {error && <p role="alert">{error}</p>}
     <button className="rounded bg-blue-800 p-2 text-white disabled:opacity-50" disabled={ocupado}>Enviar</button>
