@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import Consulta from './Consulta'
 import type { Columna, Pagina } from './modelo'
-
 type Props<T> = { ruta: string; columnas: Columna<T>[] }
 export default function ListadoSim<T extends { id: number }>({ ruta, columnas }: Props<T>) {
   const [n, ir] = useState(1), boton = 'rounded border px-3 py-1 disabled:opacity-40'

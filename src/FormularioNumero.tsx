@@ -11,29 +11,29 @@ export default function FormularioNumero({ alActualizar }: Props) {
 
   async function enviar(e: FormEvent<HTMLFormElement>) {
     e.preventDefault(); const n = Number(valor)
-    if (!valor.trim() || ![PLUG IN: VALIDACIÓN] || n < [PLUG IN: MÍNIMO] || n > [PLUG IN: MÁXIMO]) {
+    if (!valor.trim() || !Number.isSafeInteger(n) || n < 1 || n > 100) {
       setError('Número fuera del rango permitido'); return
     }
     setError(''); setOcupado(true)
     try {
       await api.request({
-        method: '[PLUG IN: MÉTODO PRINCIPAL]',
-        url: `[PLUG IN: RUTA PRINCIPAL CON ${id}]`,
-        data: { '[PLUG IN: CAMPO NUMÉRICO]': n }
+        method: '/api/materials?page=1&size=5',
+        url: `${id}]`,
+        data: { '': n }
       })
       alActualizar('Operación realizada.')
     } catch (e) {
       if (axios.isAxiosError<{ code?: string }>(e) &&
-          e.response?.status === [PLUG IN: HTTP CONFLICTO] &&
-          e.response.data?.code === '[PLUG IN: CÓDIGO AGOTADO]') {
-        alActualizar('[PLUG IN: MENSAJE AGOTADO]'); return
+          e.response?.status === 400 &&
+          e.response.data?.code === 409) {
+        alActualizar('Error en la solicitud: El material ya no tiene ejemplares disponibles.'); return
       }
       setError(mensajeError(e))
     } finally { setOcupado(false) }
   }
 
   return <form noValidate onSubmit={enviar} className="grid gap-2">
-    <label>[PLUG IN: ETIQUETA]
+    <label> NO_COPIES
       <input className="block rounded border p-2" type="number"
         step="[PLUG IN: PASO]" value={valor} onChange={e => setValor(e.target.value)} />
     </label>

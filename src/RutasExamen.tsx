@@ -1,6 +1,5 @@
 import { Link, Navigate, Outlet, useNavigate, useRoutes, type RouteObject } from 'react-router-dom'
 import App from './App'
-
 function Sesion({ inicio }: { inicio: string }) {
   const ir = useNavigate()
   if (!localStorage.getItem('token')) return <Navigate to="/login" replace />

@@ -2,7 +2,7 @@ import { useState, type FormEvent } from 'react'
 import { Link, Navigate, Outlet, Route, Routes, useNavigate } from 'react-router-dom'
 import axios from 'axios'
 import { api, mensajeError } from '../test/api'
-import { registrar, validarRegistro } from '../test/registro'
+import { registrar, validarRegistro } from './registro'
 const boton = 'rounded bg-blue-800 px-4 py-2 text-white disabled:opacity-50'
 function Campo({ nombre, texto, tipo = 'text' }: { nombre: string; texto: string; tipo?: string }) {
   return <label className="grid gap-1">{texto}<input className="rounded border p-2"
