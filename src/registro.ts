@@ -17,7 +17,7 @@ export function validarRegistro(valores: Valores): Errores {
   return errores
 }
 export async function registrar(valores: Valores) {
-  await api.post('/auth/register', {
+  await api.post('/api/auth/register', {
     name: valores.name.trim(), email: valores.email.trim(), password: valores.password
   })
 }
